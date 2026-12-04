@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Model Viewer</title>
+    <link rel="stylesheet" href="project.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0c0c10;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .viewer-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+        #viewer {
+            width: 100%;
+            height: 100%;
+        }
+        .viewer-label {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            z-index: 2;
+            color: #a477ff;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+        /* Loading Screen */
+        #loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            background: #0c0c10;
+            color: #a477ff;
+            z-index: 10;
+            transition: opacity 0.4s ease;
+        }
+        .loader {
+            width: 45px;
+            height: 45px;
+            border: 4px solid rgba(164, 119, 255, 0.2);
+            border-top-color: #a477ff;
+            border-radius: 50%;
+            animation: loading-spin 0.8s linear infinite;
+        }
+        @keyframes loading-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        /* Responsive Viewer */
+@media (max-width: 600px) {
+    .viewer-label {
+        top: 18px;
+        left: 18px;
+        font-size: 11px;
+    }
+    .viewer-controls {
+        bottom: 55px;
+        width: 100%;
+        justify-content: center;
+        gap: 8px;
+    }
+    .viewer-controls button {
+        padding: 10px 13px;
+        font-size: 11px;
+    }
+    .viewer-hint {
+        bottom: 20px;
+        font-size: 10px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="viewer-container">
+        <p class="viewer-label">3D MODEL PREVIEW</p>
+        <div id="viewer">
+            <div id="loading">
+                <div class="loader"></div>
+                <p>Loading 3D Model...</p>
+            </div>
+        </div>
+        <div class="viewer-controls">
+            <button id="rotateBtn">Auto Rotate: OFF</button>
+            <button id="resetBtn">Reset View</button>
+            <button id="fullscreenBtn">Fullscreen</button>
+        </div>
+<div class="lighting-panel">
+    <h3>Studio Lighting</h3>
+    <label for="lightIntensity">
+        Main Light
+        <span id="lightValue">3.0</span>
+    </label>
+    <input
+        type="range"
+        id="lightIntensity"
+        min="0"
+        max="5"
+        step="0.1"
+        value="3"
+    >
+    <label for="rimIntensity">
+        Purple Light
+        <span id="rimValue">3.0</span>
+    </label>
+    <input
+        type="range"
+        id="rimIntensity"
+        min="0"
+        max="8"
+        step="0.1"
+        value="3"
+    >
+</div>
+<!-- Material Customization -->
+<div class="material-panel">
+    <h3>Material Studio</h3>
+    <label for="modelColor">Base Color</label>
+    <input type="color" id="modelColor" value="#ffffff">
+    <label for="metalness">
+        Metalness
+        <span id="metalnessValue">0.0</span>
+    </label>
+    <input type="range" id="metalness"
+        min="0" max="1" step="0.01" value="0">
+    <label for="roughness">
+        Roughness
+        <span id="roughnessValue">0.5</span>
+    </label>
+    <input type="range" id="roughness"
+        min="0" max="1" step="0.01" value="0.5">
+    <button id="resetMaterial">Reset Material</button>
+</div>
+        <p class="viewer-hint">
+            Drag to rotate · Scroll to zoom
+        </p>
+    </div>
+    <script type="module" src="viewer.js"></script>
+</body>
+</html>
